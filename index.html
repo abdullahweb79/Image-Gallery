@@ -1,46 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Image Gallery</title>
-    <link rel="stylesheet" href="task1.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Gallery</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="gallery-container">
-        <div class="gallery">
-            <div class="image" onclick="openModal();currentSlide(1)">
-                <img src="a.jpg" alt="Image 1">
-            </div>
-            <div class="image" onclick="openModal();currentSlide(2)">
-                <img src="image2.jpg" alt="Image 2">
-            </div>
-            <div class="image" onclick="openModal();currentSlide(3)">
-                <img src="image3.jpg" alt="Image 3">
-            </div>
-            <!-- Add more images as needed -->
-        </div>
+  <main class="gallery-container">
+    <div class="gallery">
+      <button class="image" type="button" onclick="openModal(); currentSlide(1)" aria-label="Open image 1">
+        <img src="a.jpg" alt="Gallery image 1">
+      </button>
+      <button class="image" type="button" onclick="openModal(); currentSlide(2)" aria-label="Open image 2">
+        <img src="image2.jpg" alt="Gallery image 2">
+      </button>
+      <button class="image" type="button" onclick="openModal(); currentSlide(3)" aria-label="Open image 3">
+        <img src="image3.jpg" alt="Gallery image 3">
+      </button>
     </div>
+  </main>
 
-    <div id="myModal" class="modal">
-        <span class="close cursor" onclick="closeModal()">&times;</span>
-        <div class="modal-content">
-            <div class="mySlides">
-                <img src="a.png" alt="Image 1">
-            </div>
-            <div class="mySlides">
-                <img src="b.jpg" alt="Image 2">
-            </div>
-            <div class="mySlides">
-                <img src="image3.jpg" alt="Image 3">
-            </div>
-            <!-- Add more slides as needed -->
-
-            <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
-            <a class="next" onclick="plusSlides(1)">&#10095;</a>
-        </div>
+  <div id="myModal" class="modal" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="close cursor" type="button" onclick="closeModal()" aria-label="Close image viewer">&times;</button>
+    <div class="modal-content">
+      <div class="mySlides"><img src="a.jpg" alt="Gallery image 1"></div>
+      <div class="mySlides"><img src="image2.jpg" alt="Gallery image 2"></div>
+      <div class="mySlides"><img src="image3.jpg" alt="Gallery image 3"></div>
+      <button class="prev" type="button" onclick="plusSlides(-1)" aria-label="Previous image">&#10094;</button>
+      <button class="next" type="button" onclick="plusSlides(1)" aria-label="Next image">&#10095;</button>
     </div>
-
-    <script src="task1.js"></script>
+  </div>
+  <script src="script.js"></script>
 </body>
 </html>
